@@ -485,7 +485,7 @@ elif seccion == "📤 Entrega de equipos":
     if tipo_acta in ["Solo Equipo", "Equipo + Accesorios"]:
         st.subheader("🖥️ Datos del Equipo")
         if modo_manual:
-            st.caption("Cada equipo necesita al menos el tipo (*) y el serial (*). Lo demás, si se deja vacío, sale como N/A.")
+            st.caption("Cada equipo necesita al menos el tipo (\\*) y el serial (\\*). Lo demás, si se deja vacío, sale como N/A.")
 
             # Lista dinámica: cada equipo tiene un id único para que los campos
             # no se mezclen al agregar o quitar elementos.
@@ -544,7 +544,7 @@ elif seccion == "📤 Entrega de equipos":
     if tipo_acta in ["Solo Accesorios", "Equipo + Accesorios"]:
         st.subheader("🔌 Datos de Accesorios")
         if modo_manual:
-            st.caption("Cada accesorio necesita al menos el tipo (*). Lo demás, si se deja vacío, sale como N/A.")
+            st.caption("Cada accesorio necesita al menos el tipo (\\*). Lo demás, si se deja vacío, sale como N/A.")
 
             if "acc_manual_ids" not in st.session_state:
                 st.session_state.acc_manual_ids = [1]
