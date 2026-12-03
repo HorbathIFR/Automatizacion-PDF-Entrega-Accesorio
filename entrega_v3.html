@@ -3,304 +3,176 @@
 <head>
   <meta charset="UTF-8">
   <title>Acta de Entrega de Equipos y Accesorios</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
 
+  <!-- Réplica del formato Word F-ITC-002 V3: hoja Carta, márgenes de 3 cm, Calibri.
+       Medidas tomadas del .docx (1 twip = 1/20 pt). La fuente va incluida en /fonts. -->
   <style>
-    @page {
-  margin-top: 3cm;
-  margin-bottom: 2cm;
-  margin-left: 2cm;
-  margin-right: 2cm;
-  
-  @top-center {
-    content: element(header);
-  }
-  @bottom-left {
-        content: 'F-ITC-002';
-        font-family: 'Quicksand', 'DejaVu Sans', Arial, sans-serif;
-        font-size: 11pt;
-        font-weight: bold;
-        color: #000;
-        vertical-align: middle;
-      }
-}
+    @font-face { font-family: 'Quicksand'; font-weight: 300; src: url('fonts/Quicksand-Light.ttf'); }
+    @font-face { font-family: 'Quicksand'; font-weight: 400; src: url('fonts/Quicksand-Regular.ttf'); }
+    @font-face { font-family: 'Quicksand'; font-weight: 500; src: url('fonts/Quicksand-Medium.ttf'); }
+    @font-face { font-family: 'Quicksand'; font-weight: 600; src: url('fonts/Quicksand-SemiBold.ttf'); }
+    @font-face { font-family: 'Quicksand'; font-weight: 700; src: url('fonts/Quicksand-Bold.ttf'); }
 
+    @page {
+      size: 612pt 792pt;                 /* Carta, como el Word */
+      margin: 100pt 85.05pt 70.85pt 85.05pt;
+      @top-center { content: element(cabecera); width: 453.6pt; vertical-align: top; padding-top: 35.4pt; margin-left: 0; }
+      @bottom-left { content: 'F-ITC-002'; font-family: 'Quicksand'; font-weight: 700; font-size: 11pt; vertical-align: bottom; padding-bottom: 35.4pt; }
+    }
+
+    html { font-family: 'Quicksand', 'DejaVu Sans', Arial, sans-serif; }
     body {
-      font-family: 'Quicksand', 'DejaVu Sans', 'Segoe UI Symbol', Arial, sans-serif;
+      margin: 0;
       font-size: 11pt;
       font-weight: 400;
-      line-height: 1.6;
+      line-height: 14.84pt;              /* interlineado "múltiple 1,08" de Word */
     }
+    p { margin: 0 0 8pt 0; }
+    .b { font-weight: 700; }
+    .vacio { margin: 0 0 8pt 0; height: 14.84pt; }
 
-    .check {
-      display: inline-block;
-      width: 12px;
-      height: 12px;
-      border: 1.5px solid #333;
-      vertical-align: middle;
-      margin-right: 3px;
-      position: relative;
-      background: white;
-    }
-    .check.checked::after {
-      content: '';
-      display: block;
-      position: absolute;
-      left: 2px;
-      top: 0px;
-      width: 5px;
-      height: 9px;
-      border: 2px solid #333;
-      border-top: none;
-      border-left: none;
-      transform: rotate(45deg);
-    }
-      
-    header {
-    position: running(header);
-    padding-top: 20px;
-    margin-bottom: 20px;
-    margin-top: 0px;
-  }
+    /* ---------- Encabezado y pie (se repiten en cada página) ---------- */
+    header { position: running(cabecera); width: 446.55pt; margin-left: -0.4pt; }
+    .hdr { width: 446.55pt; border-collapse: collapse; table-layout: fixed; }
+    .hdr td { border: 0.75pt solid #000; height: 25.5pt; padding: 0 3.5pt; vertical-align: middle;
+              font-size: 10pt; font-weight: 700; line-height: 12.5pt; }
+    .hdr .logo { text-align: center; }
+    .hdr .logo img { width: 114.75pt; vertical-align: middle; }
+    .hdr .titulo { text-align: center; }
+    .hdr .fecha { border-top-width: 0.5pt; }
 
-    .header-table {
-      width: 100%;
-      border-collapse: collapse;
-    }
+    /* ---------- Tablas del cuerpo ---------- */
+    table.f { border-collapse: collapse; table-layout: fixed; width: 453.6pt; }
+    table.f td { padding: 0 5.4pt; height: 16.95pt; vertical-align: middle; font-size: 10pt; line-height: 12.5pt; }
+    table.f td.l { font-weight: 700; }
+    table.f td.v { font-weight: 700; padding-left: 0.8pt; border-top: 0.5pt solid #000; border-bottom: 0.5pt solid #000; }
+    table.f td.vb { font-weight: 700; padding-left: 0.8pt; border-bottom: 0.5pt solid #000; }
+    table.f td.bt { border-top: 0.5pt solid #000; }
+    table.f td.sb { border-bottom: 0.5pt solid #000; }
 
-    .header-table td {
-      border: 1px solid black;
-      padding: 10px;
-      vertical-align: middle;
-      font-weight: bold;
-    }
+    .check { display: inline-block; width: 6.4pt; height: 6.4pt; border: 0.6pt solid #000; margin-right: 3pt;
+             vertical-align: -0.6pt; position: relative; background: #fff; }
+    .check.checked::after { content: ''; position: absolute; left: 1.4pt; top: -1.2pt; width: 2.2pt; height: 5pt;
+             border: 0.9pt solid #000; border-top: none; border-left: none; transform: rotate(45deg); }
 
-    .header-table td.center {
-      text-align: center;
-      font-size: 13pt;
-    }
+    table.acc { border-collapse: collapse; table-layout: fixed; width: 465.45pt; margin-left: -11.775pt; margin-bottom: 8pt; }
+    table.acc th, table.acc td { border: 0.5pt solid #000; padding: 0 5.4pt; height: 17pt; text-align: center;
+             vertical-align: middle; font-size: 10pt; line-height: 12.5pt; overflow-wrap: anywhere; }
+    table.acc th { background: #A5BAFD; font-weight: 700; }
+    table.acc td { font-weight: 400; }
 
-    .header-table td.right {
-      font-size: 10pt;
-    }
+    .legal p { text-align: justify; letter-spacing: -0.05pt; }
+    .valor { text-decoration: underline; }
 
-    table {
-      border-collapse: collapse;
-      width: 100%;
-      margin-top: 10px;
-      margin-bottom: 15px;
-    }
-
-        th, td {
-      border: 1px solid black;
-      padding: 5px;
-      text-align: left;
-      vertical-align: top;
-      font-size: 10pt;
-    }
-    
-    th {
-      background-color: #a5bafd;
-      font-weight: 600;
-    }
-    
-    /* Aplicar word-break solo a celdas del body */
-    tbody td {
-      word-wrap: break-word;
-      overflow-wrap: break-word;
-      /* ✅ QUITAR max-width general */
-    }
-    
-    /* Solo columnas específicas */
-    tbody td:nth-child(3), /* Modelo */
-    tbody td:nth-child(4) { /* Serial */
-      max-width: 100px; /* ✅ Aumentado para más flexibilidad */
-      font-size: 9pt;
-      line-height: 1.4;
-    }
-
-    .seccion-titulo {
-      font-weight: 700;
-      margin-top: 18px;
-      margin-bottom: 10px;
-      font-size: 11pt;
-    }
-
-    .texto-legal {
-      text-align: justify;
-      margin-top: 15px;
-      line-height: 1.5;
-      font-size: 10.5pt;
-    }
-
-    .firmas {
-      display: flex;
-      justify-content: space-between;
-      margin-top: 50px;
-      gap: 30px;
-    }
-
-    .firma {
-      width: 45%;
-      text-align: left;
-    }
-
-    .firma hr {
-      border: none;
-      border-top: 1px solid black;
-      margin: 40px 0 8px;
-    }
-
-    .firma-datos {
-      font-size: 9pt;
-      margin-top: 5px;
-      line-height: 1.4;
-    }
+    table.firmas { border-collapse: collapse; table-layout: fixed; width: 445.15pt; }
+    table.firmas td { padding: 0 5.4pt; vertical-align: top; font-size: 11pt; line-height: 13.75pt; }
+    table.firmas td.fl { border-bottom: 0.5pt solid #000; }
+    table.firmas td.nom { border-top: 0.5pt solid #000; font-weight: 700; }
+    table.firmas .dir { font-size: 8pt; line-height: 10pt; color: #262626; }
   </style>
 </head>
-
 <body>
+
   <header>
-    <table class="header-table">
+    <table class="hdr">
+      <colgroup><col style="width: 120.5pt"><col style="width: 219.7pt"><col style="width: 106.35pt"></colgroup>
       <tr>
-        <td style="width: 25%;">
-          <img src="logo.png" alt="Horbath Technologies" style="height: 40px;">
-        </td>
-        <td class="center" style="width: 50%;">
-          ENTREGA DE EQUIPOS Y ACCESORIOS
-        </td>
-        <td class="right" style="width: 25%;">
-          Versión: 003
-          <hr style="border: none; border-top: 1px solid black; width: 100%; margin: 5px 0;">
-          Fecha: 2025-09-26
-        </td>
+        <td class="logo" rowspan="2"><img src="logo.png" alt="Horbath Technologies"></td>
+        <td class="titulo" rowspan="2">ENTREGA DE EQUIPOS Y ACCESORIOS</td>
+        <td>Versión: 003</td>
+      </tr>
+      <tr>
+        <td class="fecha">Fecha: 2025-09-26</td>
       </tr>
     </table>
   </header>
 
-  <p style="font-size: 10.5pt;"><strong>Fecha de diligenciamiento:</strong> {{fecha_actual}}</p>
+  <p class="b">Fecha de diligenciamiento: {{fecha_actual}}</p>
 
-  <div class="seccion-titulo">1. DATOS DEL EMPLEADO QUE RECIBE</div>
+  <p class="b">1. DATOS DEL EMPLEADO QUE RECIBE</p>
 
-  <div style="margin-left: 15px; font-size: 10.5pt;">
-    <div style="margin: 10px 0;">
-      <strong style="display: inline-block; width: 150px;">Nombre completo:</strong> 
-      <span style="border-bottom: 1px solid black; display: inline-block; width: 425px; font-weight: 700;">{{emp_nombre}}</span>
-    </div>
-    <div style="margin: 10px 0;">
-      <strong style="display: inline-block; width: 150px;">Cargo:</strong> 
-      <span style="border-bottom: 1px solid black; display: inline-block; width: 425px; font-weight: 700;">{{emp_cargo}}</span>
-    </div>
-    <div style="margin: 10px 0;">
-      <strong style="display: inline-block; width: 150px;">Correo corporativo:</strong> 
-      <span style="border-bottom: 1px solid black; display: inline-block; width: 425px; font-weight: 700;">{{emp_correo}}</span>
-    </div>
-    <div style="margin: 10px 0;">
-      <strong style="display: inline-block; width: 150px;">Proceso:</strong> 
-      <span style="border-bottom: 1px solid black; display: inline-block; width: 425px; font-weight: 700;">{{emp_proceso}}</span>
-    </div>
-  
-  <div style="margin: 6px 0 5px 0; display: flex; align-items: flex-start; font-size: 10.5pt;">
-  <strong style="margin-right: 15px; white-space: nowrap;">Motivo de entrega:</strong>
-
-  <table style="border: none; width: auto; border-collapse: collapse; margin: 0;">
+  <table class="f">
+    <colgroup><col style="width: 122.15pt"><col style="width: 177.15pt"><col style="width: 154.3pt"></colgroup>
+    <tr><td class="l">Nombre completo:</td><td class="vb" colspan="2">{{emp_nombre}}</td></tr>
+    <tr><td class="l">Cargo:</td><td class="v" colspan="2">{{emp_cargo}}</td></tr>
+    <tr><td class="l">Correo corporativo:</td><td class="v" colspan="2">{{emp_correo}}</td></tr>
+    <tr><td class="l">Proceso:</td><td class="v" colspan="2">{{emp_proceso}}</td></tr>
     <tr>
-      <td style="border: none; padding: 3px 15px 3px 0; vertical-align: top; width: 48%;">
-        <span class="check {{check_vinculacion}}"></span> Nueva vinculación
-      </td>
-      <td style="border: none; padding: 3px 0; vertical-align: top; width: 48%;">
-        <span class="check {{check_renovacion}}"></span> Renovación de equipo
-      </td>
+      <td class="l" rowspan="2">Motivo de entrega:</td>
+      <td class="bt"><span class="check {{check_vinculacion}}"></span>Nueva vinculación</td>
+      <td class="bt"><span class="check {{check_renovacion}}"></span>Renovación de equipo</td>
     </tr>
     <tr>
-      <td style="border: none; padding: 3px 15px 3px 0; vertical-align: top;">
-        <span class="check {{check_falla}}"></span> Cambio por falla o daño
-      </td>
-      <td style="border: none; padding: 3px 0; vertical-align: top;">
-        <span class="check {{check_otro}}"></span> Otro:
-        <span style="border-bottom: 1px solid black; display: inline-block; width: 180px; margin-left: 5px;">{{motivo_otro_texto}}</span>
-      </td>
+      <td><span class="check {{check_falla}}"></span>Cambio por falla o daño</td>
+      <td><span class="check {{check_otro}}"></span>Otro: {{motivo_otro_texto}}</td>
     </tr>
   </table>
-</div>
 
-  <div class="seccion-titulo">2. CARACTERÍSTICAS DEL EQUIPO / ACCESORIO ENTREGADO:</div>
+  <div class="vacio"></div>
 
-  <div style="font-weight: 700; margin-top: 12px; margin-bottom: 8px; margin-left: 0; font-size: 10.5pt;">{{titulo_equipos}}</div>
+  <p class="b">2. CARACTERISTICAS DEL EQUIPO / ACCESORIO ENTREGADO:</p>
+
+  <p class="b">{{titulo_equipos}}</p>
 
 {{equipos_html}}
 
-  <style>
-  th, td {
-    border: 1px solid black;
-    padding: 5px;
-    text-align: left;
-    vertical-align: top;
-    font-size: 10pt;
-  }
-  
-  th {
-    background-color: #a5bafd;
-    font-weight: 600;
-  }
-</style>
+  <div class="vacio"></div>
 
-<div style="font-weight: 700; margin-top: 12px; margin-bottom: 8px; margin-left: 0; font-size: 10.5pt;">2.2 Accesorios entregados:</div>
+  <p class="b">2.2 Accesorios entregados:</p>
 
-<table>
-  <thead>
-    <tr>
-      <th>Tipo de accesorio</th>
-      <th>Marca</th>
-      <th>Modelo</th>
-      <th>Serial</th>
-      <th>N° Inventario</th>
-    </tr>
-  </thead>
-  <tbody>
+  <table class="acc">
+    <colgroup><col style="width: 125.75pt"><col style="width: 83.75pt"><col style="width: 83.75pt"><col style="width: 83.75pt"><col style="width: 88.45pt"></colgroup>
+    <thead>
+      <tr><th>Tipo de accesorio</th><th>Marca</th><th>Modelo</th><th>Serial</th><th>N° Inventario</th></tr>
+    </thead>
+    <tbody>
     {{accesorios_rows}}
-  </tbody>
-</table>
+    </tbody>
+  </table>
 
-  <div class="texto-legal">
+  <div class="vacio" style="height: 11pt; margin: 0;"></div>
+
+  <div class="legal">
     <p>El equipo y los accesorios antes relacionados pertenecen a {{empresa_propietaria}}, por lo que este le fue asignado para uso única y exclusivamente laboral, debiendo el usuario abstenerse de instalar o permitir que terceros ajenos al grupo interno de trabajo instale software no autorizado por el empleador.</p>
 
     <p>Al momento de realizada esta entrega, el equipo se encuentra en buen estado físico y de funcionamiento. El usuario se compromete a devolver el equipo en las mismas condiciones y con los mismos accesorios entregados en el momento que sea solicitado por el empleador.</p>
 
     <p>El usuario que recibe el (los) elementos aquí relacionados se hace responsable por su buen uso manejo y custodia; Por lo tanto, al recibir el equipo detallado en esta acta, asume plena responsabilidad por su uso en el lugar autorizado por HORBATH TECHNOLOGIES SAS para prestar los servicios y/o registrado en la base de datos del área de gestión humana de la compañía para quien sea autorizado en trabajo remoto.</p>
 
-    <p>El usuario no está autorizado para viajar con el equipo sin previa autorización del empleador; en caso de pérdida bajo esta circunstancia, desde ya el usuario autoriza a descontar de sus Honorarios y/o salario el valor de la reposición del equipo.</p>
+    <p>El usuario no está autorizado para viajar con el equipo sin previa autorización del empleador; en caso de pérdida bajo esta circunstancia, desde ya el usuario autoriza a descontar de sus Honorarios y/o salario&nbsp;&nbsp;&nbsp; el valor de la reposición del equipo.</p>
 
-    <p>Los daños causados que no provengan del deterioro natural del uso legítimo, negligencia del usuario o de otra causa injustificada deberán ser asumidos por el usuario y desde ya autoriza el descuento de los mismos de su salario y/o honorarios.</p>
+    <p>Los daños causados que no provengan del deterioro natural del uso legítimo, negligencia del usuario&nbsp;&nbsp;&nbsp;o de otra causa injustificada deberán ser asumidos por el usuario y desde ya autoriza&nbsp;&nbsp;&nbsp;el descuento de los mismos de su salario y/o honorarios.</p>
 
-    <p>Asimismo, el usuario se compromete a notificar de manera inmediata a la compañía cualquier incidente que afecte la integridad del equipo. En caso de hurto el usuario deberá presentar de manera inmediata la denuncia correspondiente y notificar al empleador.</p>
+    <p>&nbsp;Asimismo, el usuario se compromete a notificar de manera inmediata a la compañía cualquier incidente que afecte la integridad del equipo. En caso de hurto el usuario deberá presentar de manera inmediata la denuncia correspondiente y notificar al empleador.</p>
 
-    <p>Yo, <span style="border-bottom: 1px solid black; display: inline-block; width: 280px;">{{emp_nombre}}</span>, identificado (a) con CC N° <span style="border-bottom: 1px solid black; display: inline-block; width: 180px;">{{emp_cc}}</span>, autorizo a HORBATH TECHNOLOGIES SAS, a descontar de mis Honorarios, salario y/o liquidación de prestaciones, el valor correspondiente, ya sea por daño técnicamente comprobable debido al mal uso o negligencia, extravío o no devolución del equipo.</p>
+    <p>Yo, {{emp_nombre_linea}}, identificado (a) con CC Nº {{emp_cc_linea}}, autorizo a HORBATH TECHNOLOGIES SAS, a descontar de mis Honorarios, salario y/o liquidación de prestaciones, el valor correspondiente, ya sea por daño técnicamente comprobable debido al mal uso o negligencia, extravío o no devolución del equipo.</p>
 
-    <p{{direccion_p_attr}}>Declaro que mi dirección de residencia es <span style="border-bottom: 1px solid black; display: inline-block; width: 380px;">{{emp_direccion}}</span></p>
+    <div class="vacio"></div>
+
+    <p style="break-after: avoid;">Declaro que mi dirección de residencia es {{emp_direccion_linea}}</p>
+
+    <div class="vacio"></div>
   </div>
 
-  <div class="firmas">
-  <div class="firma">
-    <strong>Quién recibe:</strong>
-    <hr>
-    <strong>Nombre:</strong> {{nombre_quien_recibe}}<br>
-    <strong>CC:</strong> {{emp_cc}}
+  <div style="break-inside: avoid;">
+  <table class="firmas">
+    <colgroup><col style="width: 184.3pt"><col style="width: 14.15pt"><col style="width: 59.55pt"><col style="width: 187.15pt"></colgroup>
+    <tr>
+      <td class="b" style="height: 13.75pt">Quién recibe:</td><td colspan="2"></td><td class="b">Quién entrega:</td>
+    </tr>
+    <tr>
+      <td class="fl" colspan="2" style="height: 54pt"></td><td></td><td class="fl"></td>
+    </tr>
+    <tr>
+      <td class="nom">{{nombre_quien_recibe}}</td><td colspan="2"></td><td class="nom">{{nombre_quien_entrega}}</td>
+    </tr>
+    <tr>
+      <td>CC: {{emp_cc}}</td><td colspan="2"></td>
+      <td>{{cargo_quien_entrega}}<br>
+        <span class="dir">Calle 77 B # 57 – 103, Edificio Green Towers<br>Barranquilla - Colombia<br>Tel: (605) 351 73 30 – (605) 327 73 71</span></td>
+    </tr>
+  </table>
   </div>
-  <div class="firma">
-    <strong>Quién entrega:</strong>
-    <hr>
-    <strong>Nombre:</strong> {{nombre_quien_entrega}}<br>
-    <div class="firma-datos">
-      <strong>Cargo:</strong> {{cargo_quien_entrega}}<br>
-      Calle 77 B # 57 – 103, Edificio Green Towers<br>
-      Barranquilla - Colombia<br>
-      Tel: (605) 351 73 30 – (605) 327 73 71
-    </div>
-  </div>
-</div>
 
 </body>
 </html>

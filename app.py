@@ -54,49 +54,35 @@ EQUIPO_NA = {
 }
 
 def bloque_equipo(d):
-    """HTML de una ficha de equipo (2.1). Con los mismos datos produce el mismo bloque de siempre."""
-    return f"""  <div style="margin-left: 15px; font-size: 10.5pt;">
-    <div style="margin: 10px 0;">
-      <strong style="display: inline-block; width: 130px;">Tipo de equipo:</strong> 
-      <span style="border-bottom: 1px solid black; display: inline-block; width: 445px; font-weight: 700;">{d['tipo_equipo']}</span>
-    </div>
-    <div style="margin: 10px 0;">
-      <strong style="display: inline-block; width: 130px;">Marca y modelo:</strong> 
-      <span style="border-bottom: 1px solid black; display: inline-block; width: 445px; font-weight: 700;">{d['marca_modelo']}</span>
-    </div>
-    <div style="margin: 10px 0;">
-      <strong style="display: inline-block; width: 130px;">Serial:</strong> 
-      <span style="border-bottom: 1px solid black; display: inline-block; width: 445px; font-weight: 700;">{d['serial']}</span>
-    </div>
-    <div style="margin: 10px 0;">
-      <strong style="display: inline-block; width: 130px;">Procesador:</strong> 
-      <span style="border-bottom: 1px solid black; display: inline-block; width: 445px; font-weight: 700;">{d['procesador']}</span>
-    </div>
-    <div style="margin: 10px 0;">
-      <strong style="display: inline-block; width: 130px;">Memoria:</strong> 
-      <span style="border-bottom: 1px solid black; display: inline-block; width: 145px; font-weight: 700;">{d['memoria']}</span>
-      <strong style="display: inline-block; width: 150px; margin-left: 10px;">Almacenamiento:</strong> 
-      <span style="border-bottom: 1px solid black; display: inline-block; width: 145px; font-weight: 700;">{d['almacenamiento']}</span>
-    </div>
-    <div style="margin: 10px 0;">
-      <strong style="display: inline-block; width: 130px;">N° de inventario:</strong> 
-      <span style="border-bottom: 1px solid black; display: inline-block; width: 445px; font-weight: 700;">{d['inventario']}</span>
-    </div>
-  </div>
+    """Tabla de un equipo (2.1), con las medidas de la tabla del Word."""
+    return f"""  <table class="f eq">
+    <colgroup><col style="width: 122.15pt"><col style="width: 110.45pt"><col style="width: 110.5pt"><col style="width: 110.5pt"></colgroup>
+    <tr><td class="l">Tipo de equipo:</td><td class="v" colspan="3">{d['tipo_equipo']}</td></tr>
+    <tr><td class="l">Marca y modelo:</td><td class="v" colspan="3">{d['marca_modelo']}</td></tr>
+    <tr><td class="l">Serial:</td><td class="v" colspan="3">{d['serial']}</td></tr>
+    <tr><td class="l">Procesador:</td><td class="v" colspan="3">{d['procesador']}</td></tr>
+    <tr><td class="l">Memoria:</td><td class="v">{d['memoria']}</td><td class="l" style="text-align: right;">Almacenamiento:</td><td class="v">{d['almacenamiento']}</td></tr>
+    <tr><td class="l">N° de inventario:</td><td class="v" colspan="3">{d['inventario']}</td></tr>
+  </table>
 """
 
 def equipos_a_html(equipos):
-    """Devuelve (título de la sección 2.1, HTML). Con un solo equipo queda como siempre."""
+    """Devuelve (título de la sección 2.1, HTML). Con un solo equipo queda como el Word."""
     if len(equipos) == 1:
         return "2.1 Equipo entregado", bloque_equipo(equipos[0])
     partes = []
     for n, d in enumerate(equipos, start=1):
         partes.append(
             '<div style="break-inside: avoid;">'
-            f'<div style="margin-left: 15px; margin-top: 10px; font-weight: 700; font-size: 10.5pt;">Equipo {n}</div>'
+            f'<p class="b" style="margin: 4pt 0 2pt 0;">Equipo {n}</p>'
             f'{bloque_equipo(d)}</div>'
         )
     return "2.1 Equipos entregados", "\n".join(partes)
+
+def linea(valor, guiones=32):
+    """Dato dentro de un párrafo: subrayado si hay texto, o la línea en blanco del Word."""
+    v = str(valor).strip()
+    return f'<span class="valor">{v}</span>' if v else "_" * guiones
 
 # Columnas del Excel donde viene el responsable del equipo (se comparan sin mayúsculas ni espacios)
 COLUMNAS_RESPONSABLE = ["propietario actual", "propietario", "asignado a", "responsable", "usuario", "empleado"]
@@ -824,6 +810,9 @@ elif seccion == "📤 Entrega de equipos":
                 "emp_proceso": esc_libre(emp["proceso"]),
                 "emp_correo": esc_libre(emp["correo"]),
                 "emp_direccion": esc_libre(emp["direccion"]),
+                "emp_nombre_linea": linea(esc_libre(emp["nombre"])),
+                "emp_cc_linea": linea(esc_libre(emp["cc"]), 21),
+                "emp_direccion_linea": linea(esc_libre(emp["direccion"])),
                 # con la dirección escrita, el párrafo va alineado a la izquierda para que no se estire
                 "direccion_p_attr": ' style="text-align: left;"' if emp["direccion"].strip() else "",
                 "nombre_quien_recibe": nombre_recibe_pdf,
