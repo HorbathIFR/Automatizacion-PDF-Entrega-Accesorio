@@ -464,7 +464,6 @@ elif seccion == "📤 Entrega de equipos":
     equipos_manual = []
     accesorios_manual = []
     emp = {"nombre": "", "cc": "", "cargo": "", "proceso": "", "correo": "", "direccion": ""}
-    observaciones_manual = ""
 
     if modo_manual:
         # Opcional: normalmente estos datos los llena a mano la persona que recibe el acta
@@ -629,15 +628,6 @@ elif seccion == "📤 Entrega de equipos":
             if st.button("➕ Agregar otro accesorio", key="add_entrega"):
                 st.session_state.accesorios_entrega.append({"titulo": ""})
                 st.rerun()
-
-    if modo_manual:
-        st.subheader("📝 Observaciones")
-        observaciones_manual = st.text_area(
-            "Observaciones del acta (opcional)",
-            max_chars=500,
-            key="observaciones_manual",
-            help="Si lo dejas vacío, el acta no muestra la sección de observaciones.",
-        )
 
     # Motivo de entrega
     st.subheader("📋 Motivo de entrega")
@@ -829,15 +819,6 @@ elif seccion == "📤 Entrega de equipos":
                 equipos_lista = [equipo_data] if equipo_data else [dict(EQUIPO_NA)]
             titulo_equipos, equipos_html = equipos_a_html(equipos_lista)
 
-            # Observaciones (solo aparecen si se diligencian, en modo manual)
-            observaciones_html = ""
-            if modo_manual and observaciones_manual.strip():
-                texto_obs = esc_libre(observaciones_manual).replace("\n", "<br>")
-                observaciones_html = (
-                    '<div style="font-size: 10.5pt; margin: 12px 0 4px 0;">'
-                    f'<strong>Observaciones:</strong> {texto_obs}</div>'
-                )
-
             # La firma de quien recibe toma el nombre del empleado si no se escribió otro
             nombre_recibe_pdf = nombre_quien_recibe if nombre_quien_recibe.strip() else esc_libre(emp["nombre"])
 
@@ -849,7 +830,6 @@ elif seccion == "📤 Entrega de equipos":
                 "equipos_html": equipos_html,
                 "accesorios_rows": accesorios_html,
                 "accesorios_th_extra": '<th style="width: 9%;">Cant.</th>' if modo_manual else "",
-                "observaciones_html": observaciones_html,
                 "emp_nombre": esc_libre(emp["nombre"]),
                 "emp_cc": esc_libre(emp["cc"]),
                 "emp_cargo": esc_libre(emp["cargo"]),
