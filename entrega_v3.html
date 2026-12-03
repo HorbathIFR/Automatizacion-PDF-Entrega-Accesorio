@@ -187,19 +187,19 @@
   <div style="margin-left: 15px; font-size: 10.5pt;">
     <div style="margin: 10px 0;">
       <strong style="display: inline-block; width: 150px;">Nombre completo:</strong> 
-      <span style="border-bottom: 1px solid black; display: inline-block; width: 425px;"></span>
+      <span style="border-bottom: 1px solid black; display: inline-block; width: 425px; font-weight: 700;">{{emp_nombre}}</span>
     </div>
     <div style="margin: 10px 0;">
       <strong style="display: inline-block; width: 150px;">Cargo:</strong> 
-      <span style="border-bottom: 1px solid black; display: inline-block; width: 425px;"></span>
+      <span style="border-bottom: 1px solid black; display: inline-block; width: 425px; font-weight: 700;">{{emp_cargo}}</span>
     </div>
     <div style="margin: 10px 0;">
       <strong style="display: inline-block; width: 150px;">Correo corporativo:</strong> 
-      <span style="border-bottom: 1px solid black; display: inline-block; width: 425px;"></span>
+      <span style="border-bottom: 1px solid black; display: inline-block; width: 425px; font-weight: 700;">{{emp_correo}}</span>
     </div>
     <div style="margin: 10px 0;">
       <strong style="display: inline-block; width: 150px;">Proceso:</strong> 
-      <span style="border-bottom: 1px solid black; display: inline-block; width: 425px;"></span>
+      <span style="border-bottom: 1px solid black; display: inline-block; width: 425px; font-weight: 700;">{{emp_proceso}}</span>
     </div>
   
   <div style="margin: 6px 0 5px 0; display: flex; align-items: flex-start; font-size: 10.5pt;">
@@ -228,36 +228,9 @@
 
   <div class="seccion-titulo">2. CARACTERÍSTICAS DEL EQUIPO / ACCESORIO ENTREGADO:</div>
 
-  <div style="font-weight: 700; margin-top: 12px; margin-bottom: 8px; margin-left: 0; font-size: 10.5pt;">2.1 Equipo entregado</div>
+  <div style="font-weight: 700; margin-top: 12px; margin-bottom: 8px; margin-left: 0; font-size: 10.5pt;">{{titulo_equipos}}</div>
 
-  <div style="margin-left: 15px; font-size: 10.5pt;">
-    <div style="margin: 10px 0;">
-      <strong style="display: inline-block; width: 130px;">Tipo de equipo:</strong> 
-      <span style="border-bottom: 1px solid black; display: inline-block; width: 445px; font-weight: 700;">{{tipo_equipo}}</span>
-    </div>
-    <div style="margin: 10px 0;">
-      <strong style="display: inline-block; width: 130px;">Marca y modelo:</strong> 
-      <span style="border-bottom: 1px solid black; display: inline-block; width: 445px; font-weight: 700;">{{marca_modelo}}</span>
-    </div>
-    <div style="margin: 10px 0;">
-      <strong style="display: inline-block; width: 130px;">Serial:</strong> 
-      <span style="border-bottom: 1px solid black; display: inline-block; width: 445px; font-weight: 700;">{{serial}}</span>
-    </div>
-    <div style="margin: 10px 0;">
-      <strong style="display: inline-block; width: 130px;">Procesador:</strong> 
-      <span style="border-bottom: 1px solid black; display: inline-block; width: 445px; font-weight: 700;">{{procesador}}</span>
-    </div>
-    <div style="margin: 10px 0;">
-      <strong style="display: inline-block; width: 130px;">Memoria:</strong> 
-      <span style="border-bottom: 1px solid black; display: inline-block; width: 145px; font-weight: 700;">{{memoria}}</span>
-      <strong style="display: inline-block; width: 150px; margin-left: 10px;">Almacenamiento:</strong> 
-      <span style="border-bottom: 1px solid black; display: inline-block; width: 145px; font-weight: 700;">{{almacenamiento}}</span>
-    </div>
-    <div style="margin: 10px 0;">
-      <strong style="display: inline-block; width: 130px;">N° de inventario:</strong> 
-      <span style="border-bottom: 1px solid black; display: inline-block; width: 445px; font-weight: 700;">{{inventario}}</span>
-    </div>
-  </div>
+{{equipos_html}}
 
   <style>
   th, td {
@@ -283,13 +256,14 @@
       <th>Marca</th>
       <th>Modelo</th>
       <th>Serial</th>
-      <th>N° Inventario</th>
+      <th>N° Inventario</th>{{accesorios_th_extra}}
     </tr>
   </thead>
   <tbody>
     {{accesorios_rows}}
   </tbody>
 </table>
+{{observaciones_html}}
 
   <div class="texto-legal">
     <p>El equipo y los accesorios antes relacionados pertenecen a {{empresa_propietaria}}, por lo que este le fue asignado para uso única y exclusivamente laboral, debiendo el usuario abstenerse de instalar o permitir que terceros ajenos al grupo interno de trabajo instale software no autorizado por el empleador.</p>
@@ -304,9 +278,9 @@
 
     <p>Asimismo, el usuario se compromete a notificar de manera inmediata a la compañía cualquier incidente que afecte la integridad del equipo. En caso de hurto el usuario deberá presentar de manera inmediata la denuncia correspondiente y notificar al empleador.</p>
 
-    <p>Yo, <span style="border-bottom: 1px solid black; display: inline-block; width: 280px;"></span>, identificado (a) con CC N° <span style="border-bottom: 1px solid black; display: inline-block; width: 180px;"></span>, autorizo a HORBATH TECHNOLOGIES SAS, a descontar de mis Honorarios, salario y/o liquidación de prestaciones, el valor correspondiente, ya sea por daño técnicamente comprobable debido al mal uso o negligencia, extravío o no devolución del equipo.</p>
+    <p>Yo, <span style="border-bottom: 1px solid black; display: inline-block; width: 280px;">{{emp_nombre}}</span>, identificado (a) con CC N° <span style="border-bottom: 1px solid black; display: inline-block; width: 180px;">{{emp_cc}}</span>, autorizo a HORBATH TECHNOLOGIES SAS, a descontar de mis Honorarios, salario y/o liquidación de prestaciones, el valor correspondiente, ya sea por daño técnicamente comprobable debido al mal uso o negligencia, extravío o no devolución del equipo.</p>
 
-    <p>Declaro que mi dirección de residencia es <span style="border-bottom: 1px solid black; display: inline-block; width: 380px;"></span></p>
+    <p{{direccion_p_attr}}>Declaro que mi dirección de residencia es <span style="border-bottom: 1px solid black; display: inline-block; width: 380px;">{{emp_direccion}}</span></p>
   </div>
 
   <div class="firmas">
@@ -314,7 +288,7 @@
     <strong>Quién recibe:</strong>
     <hr>
     <strong>Nombre:</strong> {{nombre_quien_recibe}}<br>
-    <strong>CC:</strong>
+    <strong>CC:</strong> {{emp_cc}}
   </div>
   <div class="firma">
     <strong>Quién entrega:</strong>
