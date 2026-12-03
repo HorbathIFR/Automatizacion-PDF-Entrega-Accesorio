@@ -55,13 +55,6 @@ EQUIPO_NA = {
 
 def bloque_equipo(d):
     """HTML de una ficha de equipo (2.1). Con los mismos datos produce el mismo bloque de siempre."""
-    descripcion = ""
-    if d.get("descripcion"):
-        descripcion = f"""    <div style="margin: 10px 0;">
-      <strong style="display: inline-block; width: 130px; vertical-align: top;">Descripción:</strong> 
-      <span style="border-bottom: 1px solid black; display: inline-block; width: 445px; font-weight: 700;">{d['descripcion']}</span>
-    </div>
-"""
     return f"""  <div style="margin-left: 15px; font-size: 10.5pt;">
     <div style="margin: 10px 0;">
       <strong style="display: inline-block; width: 130px;">Tipo de equipo:</strong> 
@@ -89,7 +82,7 @@ def bloque_equipo(d):
       <strong style="display: inline-block; width: 130px;">N° de inventario:</strong> 
       <span style="border-bottom: 1px solid black; display: inline-block; width: 445px; font-weight: 700;">{d['inventario']}</span>
     </div>
-{descripcion}  </div>
+  </div>
 """
 
 def equipos_a_html(equipos):
@@ -518,11 +511,10 @@ elif seccion == "📤 Entrega de equipos":
                     proc_e = f1.text_input("Procesador", placeholder="Ej: i7-1165G7", max_chars=40, key=f"eq_man_proc_{eq_id}")
                     mem_e = f2.text_input("Memoria (RAM)", placeholder="Ej: 16 GB", max_chars=15, key=f"eq_man_mem_{eq_id}")
                     alm_e = f3.text_input("Almacenamiento", placeholder="Ej: 512 GB", max_chars=15, key=f"eq_man_alm_{eq_id}")
-                    desc_e = st.text_input("Descripción (opcional)", placeholder="Ej: Incluye cargador y maletín", max_chars=80, key=f"eq_man_desc_{eq_id}")
                     equipos_manual.append({
                         "n": n, "tipo": tipo_e, "marca": marca_e, "modelo": modelo_e, "serial": serial_e,
                         "inventario": inv_e, "procesador": proc_e, "memoria": mem_e,
-                        "almacenamiento": alm_e, "descripcion": desc_e,
+                        "almacenamiento": alm_e,
                     })
 
             if st.button("➕ Agregar otro equipo", key="add_eq_manual"):
@@ -568,13 +560,12 @@ elif seccion == "📤 Entrega de equipos":
                     tipo_a = a1.text_input("Tipo de accesorio *", placeholder="Ej: Diadema", max_chars=30, key=f"acc_man_tipo_{acc_id}")
                     marca_a = a2.text_input("Marca", placeholder="Ej: Logitech", max_chars=20, key=f"acc_man_marca_{acc_id}")
                     modelo_a = a3.text_input("Modelo", placeholder="Ej: H111", max_chars=25, key=f"acc_man_modelo_{acc_id}")
-                    b1, b2, b3 = st.columns(3)
+                    b1, b2 = st.columns(2)
                     serial_a = b1.text_input("Serial", max_chars=25, key=f"acc_man_serial_{acc_id}")
                     inv_a = b2.text_input("N° de inventario", placeholder="Ej: HT-0725", max_chars=20, key=f"acc_man_inv_{acc_id}")
-                    cant_a = b3.number_input("Cantidad", min_value=1, max_value=99, value=1, step=1, key=f"acc_man_cant_{acc_id}")
                     accesorios_manual.append({
                         "n": n, "tipo": tipo_a, "marca": marca_a, "modelo": modelo_a,
-                        "serial": serial_a, "n_inventario": inv_a, "cantidad": int(cant_a),
+                        "serial": serial_a, "n_inventario": inv_a,
                     })
 
             if st.button("➕ Agregar otro accesorio", key="add_acc_manual"):
@@ -688,7 +679,7 @@ elif seccion == "📤 Entrega de equipos":
             if modo_manual and tipo_acta in ["Solo Equipo", "Equipo + Accesorios"]:
                 for eq in equipos_manual:
                     campos = [eq["tipo"], eq["marca"], eq["modelo"], eq["serial"], eq["inventario"],
-                              eq["procesador"], eq["memoria"], eq["almacenamiento"], eq["descripcion"]]
+                              eq["procesador"], eq["memoria"], eq["almacenamiento"]]
                     if not any(c.strip() for c in campos):
                         continue  # equipo vacío: se ignora
                     if not eq["tipo"].strip() or not eq["serial"].strip():
@@ -703,7 +694,6 @@ elif seccion == "📤 Entrega de equipos":
                         "memoria": esc(eq["memoria"]),
                         "almacenamiento": esc(eq["almacenamiento"]),
                         "inventario": esc(eq["inventario"]),
-                        "descripcion": esc_libre(eq["descripcion"]),
                     })
                 if not equipos_lista:
                     st.error("⚠️ Agrega al menos un equipo (con tipo y serial).")
@@ -724,7 +714,6 @@ elif seccion == "📤 Entrega de equipos":
                         "modelo": esc(acc["modelo"]),
                         "serial": esc(acc["serial"]),
                         "n_inventario": esc(acc["n_inventario"]),
-                        "cantidad": acc["cantidad"],
                     })
                 if not accesorios_data:
                     st.error("⚠️ Agrega al menos un accesorio (con su tipo).")
@@ -802,11 +791,11 @@ elif seccion == "📤 Entrega de equipos":
                         <td>{acc['marca']}</td>
                         <td>{acc['modelo']}</td>
                         <td>{acc['serial']}</td>
-                        <td>{acc['n_inventario']}</td>{f"<td>{acc['cantidad']}</td>" if 'cantidad' in acc else ""}
+                        <td>{acc['n_inventario']}</td>
                     </tr>
                     """
             else:
-                accesorios_html = f'<tr><td colspan="{6 if modo_manual else 5}" style="text-align: center; font-style: italic; color: #666;">N/A</td></tr>'
+                accesorios_html = f'<tr><td colspan="5" style="text-align: center; font-style: italic; color: #666;">N/A</td></tr>'
 
             # Construir checkboxes
             check_vinculacion = "checked" if motivo_vinculacion else ""
@@ -829,7 +818,6 @@ elif seccion == "📤 Entrega de equipos":
                 "titulo_equipos": titulo_equipos,
                 "equipos_html": equipos_html,
                 "accesorios_rows": accesorios_html,
-                "accesorios_th_extra": '<th style="width: 9%;">Cant.</th>' if modo_manual else "",
                 "emp_nombre": esc_libre(emp["nombre"]),
                 "emp_cc": esc_libre(emp["cc"]),
                 "emp_cargo": esc_libre(emp["cargo"]),
