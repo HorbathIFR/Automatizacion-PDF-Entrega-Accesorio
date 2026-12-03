@@ -467,15 +467,20 @@ elif seccion == "📤 Entrega de equipos":
     observaciones_manual = ""
 
     if modo_manual:
-        st.subheader("👤 Datos del empleado que recibe")
-        st.caption("Todo es opcional: lo que dejes vacío queda como línea en blanco en el acta, para llenarlo a mano.")
-        e1, e2 = st.columns(2)
-        emp["nombre"] = e1.text_input("Nombre completo", max_chars=55, key="emp_nombre_manual")
-        emp["cc"] = e2.text_input("Cédula (CC)", max_chars=18, key="emp_cc_manual")
-        emp["cargo"] = e1.text_input("Cargo", max_chars=55, key="emp_cargo_manual")
-        emp["proceso"] = e2.text_input("Proceso", max_chars=55, key="emp_proceso_manual")
-        emp["correo"] = e1.text_input("Correo corporativo", max_chars=55, key="emp_correo_manual")
-        emp["direccion"] = e2.text_input("Dirección de residencia", max_chars=55, key="emp_direccion_manual")
+        # Opcional: normalmente estos datos los llena a mano la persona que recibe el acta
+        llenar_empleado = st.checkbox(
+            "👤 Diligenciar también los datos del empleado que recibe (opcional)",
+            key="llenar_empleado_manual",
+            help="Si no lo marcas, esas líneas salen en blanco en el acta para llenarlas a mano.",
+        )
+        if llenar_empleado:
+            e1, e2 = st.columns(2)
+            emp["nombre"] = e1.text_input("Nombre completo", max_chars=55, key="emp_nombre_manual")
+            emp["cc"] = e2.text_input("Cédula (CC)", max_chars=18, key="emp_cc_manual")
+            emp["cargo"] = e1.text_input("Cargo", max_chars=55, key="emp_cargo_manual")
+            emp["proceso"] = e2.text_input("Proceso", max_chars=55, key="emp_proceso_manual")
+            emp["correo"] = e1.text_input("Correo corporativo", max_chars=55, key="emp_correo_manual")
+            emp["direccion"] = e2.text_input("Dirección de residencia", max_chars=55, key="emp_direccion_manual")
 
     # Sección EQUIPO
     df_equipos = None
