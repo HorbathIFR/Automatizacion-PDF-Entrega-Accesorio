@@ -4,6 +4,8 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 from weasyprint import HTML
 import os
+import html
+import itertools
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 st.caption("DEPLOY CHECK: 2026-03-03  (commit test)")
@@ -39,6 +41,10 @@ def truncar_texto(texto, max_chars=20):
         return texto_limpio[:max_chars] + "..."
     return texto_limpio
     
+def esc(valor):
+    """Escapa texto escrito a mano para que no rompa el HTML del acta."""
+    return html.escape(limpiar_valor(valor))
+
 # =================== SIDEBAR ===================
 
 st.sidebar.title("📋 Formularios")
@@ -315,6 +321,20 @@ elif seccion == "📤 Entrega de equipos":
         ["Solo Equipo", "Solo Accesorios", "Equipo + Accesorios"]
     )
 
+    # Origen de la información: Excel (como siempre) o formulario manual
+    ORIGEN_EXCEL = "📁 Cargar desde Excel"
+    ORIGEN_MANUAL = "✍️ Ingresar manualmente"
+    origen_datos = st.radio(
+        "Origen de la información:",
+        [ORIGEN_EXCEL, ORIGEN_MANUAL],
+        horizontal=True,
+        key="origen_datos_entrega",
+    )
+    modo_manual = origen_datos == ORIGEN_MANUAL
+
+    # Valores por defecto del formulario manual (se llenan solo si aplica)
+    accesorios_manual = []
+
     # Sección EQUIPO
     df_equipos = None
     equipo_data = None
@@ -322,16 +342,30 @@ elif seccion == "📤 Entrega de equipos":
     
     if tipo_acta in ["Solo Equipo", "Equipo + Accesorios"]:
         st.subheader("🖥️ Datos del Equipo")
-        uploaded_equipos = st.file_uploader(
-            "📁 Sube el archivo Excel de equipos", 
-            type=["xlsx"], 
-            key="equipos_entrega_excel"
-        )
-        
-        if uploaded_equipos:
-            df_equipos = pd.read_excel(uploaded_equipos)
-            st.success(f"✅ Archivo de equipos cargado: {len(df_equipos)} registros")
-            serial_equipo = st.text_input("🔍 Número de serie del equipo (Título)")
+        if modo_manual:
+            st.caption("Los campos con * son obligatorios. Los demás, si se dejan vacíos, salen como N/A.")
+            c1, c2 = st.columns(2)
+            with c1:
+                man_eq_tipo = st.text_input("Tipo de equipo *", placeholder="Ej: Portátil", max_chars=40, key="man_eq_tipo")
+                man_eq_marca = st.text_input("Marca", placeholder="Ej: HP", max_chars=20, key="man_eq_marca")
+                man_eq_serial = st.text_input("Serial *", max_chars=30, key="man_eq_serial")
+                man_eq_memoria = st.text_input("Memoria (RAM)", placeholder="Ej: 16 GB", max_chars=15, key="man_eq_memoria")
+                man_eq_inventario = st.text_input("N° de inventario", placeholder="Ej: HT-0397", max_chars=30, key="man_eq_inventario")
+            with c2:
+                man_eq_modelo = st.text_input("Modelo", placeholder="Ej: 250 G8", max_chars=25, key="man_eq_modelo")
+                man_eq_procesador = st.text_input("Procesador", placeholder="Ej: i7-1165G7", max_chars=40, key="man_eq_procesador")
+                man_eq_almacenamiento = st.text_input("Almacenamiento", placeholder="Ej: 512 GB", max_chars=15, key="man_eq_almacenamiento")
+        else:
+            uploaded_equipos = st.file_uploader(
+                "📁 Sube el archivo Excel de equipos", 
+                type=["xlsx"], 
+                key="equipos_entrega_excel"
+            )
+            
+            if uploaded_equipos:
+                df_equipos = pd.read_excel(uploaded_equipos)
+                st.success(f"✅ Archivo de equipos cargado: {len(df_equipos)} registros")
+                serial_equipo = st.text_input("🔍 Número de serie del equipo (Título)")
 
     # Sección ACCESORIOS
     df_accesorios = None
@@ -339,52 +373,85 @@ elif seccion == "📤 Entrega de equipos":
     
     if tipo_acta in ["Solo Accesorios", "Equipo + Accesorios"]:
         st.subheader("🔌 Datos de Accesorios")
-        uploaded_accesorios = st.file_uploader(
-            "📁 Sube el archivo Excel de accesorios", 
-            type=["xlsx"], 
-            key="accesorios_entrega_excel"
-        )
-        
-        # Validar cambio de tipo de acta
-        if st.session_state.get("tipo_acta_entrega") != tipo_acta:
-            st.session_state.tipo_acta_entrega = tipo_acta
-            st.session_state.accesorios_entrega = [{"titulo": ""}]
-        
-        if uploaded_accesorios:
-            df_accesorios = pd.read_excel(uploaded_accesorios)
-            st.success(f"✅ Archivo de accesorios cargado: {len(df_accesorios)} registros")
-        
-        # Inicializar lista si no existe
-        if 'accesorios_entrega' not in st.session_state:
-            st.session_state.accesorios_entrega = [{"titulo": ""}]
-        
-        # Asegurar que la lista sea válida
-        if not isinstance(st.session_state.get("accesorios_entrega", []), list):
-            st.session_state.accesorios_entrega = [{"titulo": ""}]
+        if modo_manual:
+            st.caption("Agrega uno o varios accesorios. Cada uno necesita al menos el tipo (*); lo demás, si se deja vacío, sale como N/A.")
+
+            # Lista dinámica: cada accesorio tiene un id único para que los
+            # campos no se mezclen al agregar o quitar elementos.
+            if "acc_manual_ids" not in st.session_state:
+                st.session_state.acc_manual_counter = itertools.count(1)
+                st.session_state.acc_manual_ids = [next(st.session_state.acc_manual_counter)]
+
+            accesorios_manual.clear()
+            for n, acc_id in enumerate(list(st.session_state.acc_manual_ids), start=1):
+                with st.container(border=True):
+                    top1, top2 = st.columns([6, 1])
+                    top1.markdown(f"**Accesorio #{n}**")
+                    if top2.button("🗑️", key=f"acc_man_del_{acc_id}", help="Quitar este accesorio"):
+                        st.session_state.acc_manual_ids.remove(acc_id)
+                        st.rerun()
+                    a1, a2, a3 = st.columns(3)
+                    tipo_a = a1.text_input("Tipo de accesorio *", placeholder="Ej: Diadema", max_chars=30, key=f"acc_man_tipo_{acc_id}")
+                    marca_a = a2.text_input("Marca", placeholder="Ej: Logitech", max_chars=20, key=f"acc_man_marca_{acc_id}")
+                    modelo_a = a3.text_input("Modelo", placeholder="Ej: H111", max_chars=25, key=f"acc_man_modelo_{acc_id}")
+                    b1, b2 = st.columns(2)
+                    serial_a = b1.text_input("Serial", max_chars=25, key=f"acc_man_serial_{acc_id}")
+                    inv_a = b2.text_input("N° de inventario", placeholder="Ej: HT-0725", max_chars=20, key=f"acc_man_inv_{acc_id}")
+                    accesorios_manual.append({
+                        "n": n, "tipo": tipo_a, "marca": marca_a, "modelo": modelo_a,
+                        "serial": serial_a, "n_inventario": inv_a,
+                    })
+
+            if st.button("➕ Agregar otro accesorio", key="add_acc_manual"):
+                st.session_state.acc_manual_ids.append(next(st.session_state.acc_manual_counter))
+                st.rerun()
         else:
-            st.session_state.accesorios_entrega = [
-                acc if isinstance(acc, dict) and "titulo" in acc else {"titulo": ""}
-                for acc in st.session_state.accesorios_entrega
-            ]
+            uploaded_accesorios = st.file_uploader(
+                "📁 Sube el archivo Excel de accesorios", 
+                type=["xlsx"], 
+                key="accesorios_entrega_excel"
+            )
         
-        # Mostrar lista dinámica de accesorios
-        for i, acc in enumerate(st.session_state.accesorios_entrega):
-            col1, col2 = st.columns([4, 1])
-            with col1:
-                st.session_state.accesorios_entrega[i]["titulo"] = st.text_input(
-                    f"🔍 Título del accesorio #{i+1}",
-                    value=acc.get("titulo", ""),
-                    key=f"acc_entrega_{i}"
-                )
-            with col2:
-                if st.button("❌", key=f"remove_entrega_{i}"):
-                    st.session_state.accesorios_entrega.pop(i)
-                    st.rerun()
+            # Validar cambio de tipo de acta
+            if st.session_state.get("tipo_acta_entrega") != tipo_acta:
+                st.session_state.tipo_acta_entrega = tipo_acta
+                st.session_state.accesorios_entrega = [{"titulo": ""}]
         
-        # Botón para agregar más accesorios
-        if st.button("➕ Agregar otro accesorio", key="add_entrega"):
-            st.session_state.accesorios_entrega.append({"titulo": ""})
-            st.rerun()
+            if uploaded_accesorios:
+                df_accesorios = pd.read_excel(uploaded_accesorios)
+                st.success(f"✅ Archivo de accesorios cargado: {len(df_accesorios)} registros")
+        
+            # Inicializar lista si no existe
+            if 'accesorios_entrega' not in st.session_state:
+                st.session_state.accesorios_entrega = [{"titulo": ""}]
+        
+            # Asegurar que la lista sea válida
+            if not isinstance(st.session_state.get("accesorios_entrega", []), list):
+                st.session_state.accesorios_entrega = [{"titulo": ""}]
+            else:
+                st.session_state.accesorios_entrega = [
+                    acc if isinstance(acc, dict) and "titulo" in acc else {"titulo": ""}
+                    for acc in st.session_state.accesorios_entrega
+                ]
+        
+            # Mostrar lista dinámica de accesorios
+            for i, acc in enumerate(st.session_state.accesorios_entrega):
+                col1, col2 = st.columns([4, 1])
+                with col1:
+                    st.session_state.accesorios_entrega[i]["titulo"] = st.text_input(
+                        f"🔍 Título del accesorio #{i+1}",
+                        value=acc.get("titulo", ""),
+                        key=f"acc_entrega_{i}"
+                    )
+                with col2:
+                    if st.button("❌", key=f"remove_entrega_{i}"):
+                        st.session_state.accesorios_entrega.pop(i)
+                        st.rerun()
+        
+            # Botón para agregar más accesorios
+            if st.button("➕ Agregar otro accesorio", key="add_entrega"):
+                st.session_state.accesorios_entrega.append({"titulo": ""})
+                st.rerun()
 
     # Motivo de entrega
     st.subheader("📋 Motivo de entrega")
@@ -432,13 +499,52 @@ elif seccion == "📤 Entrega de equipos":
     if st.button("📤 Generar PDF de Entrega"):
         try:
             # Validaciones
-            if tipo_acta in ["Solo Equipo", "Equipo + Accesorios"] and df_equipos is None:
+            if not modo_manual and tipo_acta in ["Solo Equipo", "Equipo + Accesorios"] and df_equipos is None:
                 st.error("⚠️ Por favor sube el archivo Excel de equipos.")
                 st.stop()
             
-            if tipo_acta in ["Solo Accesorios", "Equipo + Accesorios"] and df_accesorios is None:
+            if not modo_manual and tipo_acta in ["Solo Accesorios", "Equipo + Accesorios"] and df_accesorios is None:
                 st.error("⚠️ Por favor sube el archivo Excel de accesorios.")
                 st.stop()
+
+            # Procesar EQUIPO ingresado manualmente
+            if modo_manual and tipo_acta in ["Solo Equipo", "Equipo + Accesorios"]:
+                if not man_eq_tipo.strip() or not man_eq_serial.strip():
+                    st.error("⚠️ Completa los campos obligatorios del equipo: Tipo de equipo y Serial.")
+                    st.stop()
+
+                marca_modelo_manual = " ".join(
+                    v.strip() for v in (man_eq_marca, man_eq_modelo) if v.strip()
+                )
+                equipo_data = {
+                    "tipo_equipo": esc(man_eq_tipo),
+                    "marca_modelo": esc(marca_modelo_manual),
+                    "serial": esc(man_eq_serial),
+                    "procesador": esc(man_eq_procesador),
+                    "memoria": esc(man_eq_memoria),
+                    "almacenamiento": esc(man_eq_almacenamiento),
+                    "inventario": esc(man_eq_inventario),
+                }
+
+            # Procesar ACCESORIOS ingresados manualmente
+            if modo_manual and tipo_acta in ["Solo Accesorios", "Equipo + Accesorios"]:
+                for acc in accesorios_manual:
+                    campos = [acc["tipo"], acc["marca"], acc["modelo"], acc["serial"], acc["n_inventario"]]
+                    if not any(c.strip() for c in campos):
+                        continue  # accesorio vacío: se ignora
+                    if not acc["tipo"].strip():
+                        st.error(f"⚠️ El accesorio #{acc['n']} tiene datos pero le falta el tipo de accesorio.")
+                        st.stop()
+                    accesorios_data.append({
+                        "tipo": esc(acc["tipo"]),
+                        "marca": esc(acc["marca"]),
+                        "modelo": esc(acc["modelo"]),
+                        "serial": esc(acc["serial"]),
+                        "n_inventario": esc(acc["n_inventario"]),
+                    })
+                if not accesorios_data:
+                    st.error("⚠️ Agrega al menos un accesorio (con su tipo).")
+                    st.stop()
 
             # Procesar EQUIPO
             if tipo_acta in ["Solo Equipo", "Equipo + Accesorios"] and df_equipos is not None:
