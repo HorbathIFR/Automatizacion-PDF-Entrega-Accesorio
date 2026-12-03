@@ -3,244 +3,110 @@
 <head>
   <meta charset="UTF-8">
   <title>Acta de Recepción de Equipos y Accesorios</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
 
+  <!-- Réplica del formato Word F-ITC-004 V3: hoja Carta, Quicksand (incluida en /fonts). -->
   <style>
+    @font-face { font-family: 'Quicksand'; font-weight: 300; src: url('fonts/Quicksand-Light.ttf'); }
+    @font-face { font-family: 'Quicksand'; font-weight: 400; src: url('fonts/Quicksand-Regular.ttf'); }
+    @font-face { font-family: 'Quicksand'; font-weight: 500; src: url('fonts/Quicksand-Medium.ttf'); }
+    @font-face { font-family: 'Quicksand'; font-weight: 600; src: url('fonts/Quicksand-SemiBold.ttf'); }
+    @font-face { font-family: 'Quicksand'; font-weight: 700; src: url('fonts/Quicksand-Bold.ttf'); }
+
     @page {
-      margin-top: 3cm;
-      margin-bottom: 2cm;
-      margin-left: 2cm;
-      margin-right: 2cm;
-      
-      @top-center {
-        content: element(header);
-      }
-      @bottom-left {
-        content: 'F-ITC-004';
-        font-family: 'Quicksand', 'DejaVu Sans', Arial, sans-serif;
-        font-size: 11pt;
-        font-weight: bold;
-        color: #000;
-        vertical-align: middle;
-      }
+      size: 612pt 792pt;
+      margin: 100pt 72pt 70.85pt 77.8pt;
+      @top-center { content: element(cabecera); width: 466pt; vertical-align: top; padding-top: 35pt; }
+      @bottom-left { content: 'F-ITC-004'; font-family: 'Quicksand'; font-weight: 700; font-size: 11pt; vertical-align: bottom; padding-bottom: 35.4pt; padding-left: 7pt; }
     }
 
-    body {
-      font-family: 'Quicksand', sans-serif;
-      font-size: 11pt;
-      font-weight: 400;
-      line-height: 1.6;
-    }
+    html { font-family: 'Quicksand', 'DejaVu Sans', Arial, sans-serif; }
+    body { margin: 0; font-size: 11pt; font-weight: 400; line-height: 14.84pt; }
+    p { margin: 0 0 8pt 0; }
+    .b { font-weight: 700; }
+    .vacio { height: 14.84pt; }
 
-    .check {
-      display: inline-block;
-      width: 12px;
-      height: 12px;
-      border: 1.5px solid #333;
-      vertical-align: middle;
-      margin-right: 3px;
-      position: relative;
-      background: white;
-    }
-    .check.checked::after {
-      content: '';
-      display: block;
-      position: absolute;
-      left: 2px;
-      top: 0px;
-      width: 5px;
-      height: 9px;
-      border: 2px solid #333;
-      border-top: none;
-      border-left: none;
-      transform: rotate(45deg);
-    }
+    header { position: running(cabecera); width: 461pt; }
+    .hdr { width: 461pt; border-collapse: collapse; table-layout: fixed; }
+    .hdr td { border: 0.75pt solid #000; height: 26pt; padding: 0 3.5pt; vertical-align: middle;
+              font-size: 10pt; font-weight: 700; line-height: 12.5pt; }
+    .hdr .logo { text-align: center; }
+    .hdr .logo img { width: 114.75pt; vertical-align: middle; }
+    .hdr .titulo { text-align: center; }
+    .hdr .fecha { border-top-width: 0.5pt; }
 
-    header {
-      position: running(header);
-      padding-top: 20px;
-      margin-bottom: 20px;
-      margin-top: 0px;
-    }
+    table.f { border-collapse: collapse; table-layout: fixed; width: 461pt; }
+    table.f td { padding: 0 5.4pt; height: 17.3pt; vertical-align: middle; font-size: 10pt; line-height: 12.5pt; }
+    table.f td.l { font-weight: 700; padding-left: 12pt; }
+    table.f td.v { border-bottom: 0.5pt solid #000; }
+    table.f td.bt { border-top: 0.5pt solid #000; }
 
-    .header-table {
-      width: 100%;
-      border-collapse: collapse;
-    }
+    .check { display: inline-block; width: 6.4pt; height: 6.4pt; border: 0.6pt solid #000; margin-right: 3pt;
+             vertical-align: -0.6pt; position: relative; background: #fff; }
+    .check.checked::after { content: ''; position: absolute; left: 1.4pt; top: -1.2pt; width: 2.2pt; height: 5pt;
+             border: 0.9pt solid #000; border-top: none; border-left: none; transform: rotate(45deg); }
 
-    .header-table td {
-      border: 1px solid black;
-      padding: 10px;
-      vertical-align: middle;
-      font-weight: bold;
-    }
+    table.eq { border-collapse: collapse; table-layout: fixed; width: 464pt; margin-bottom: 8pt; }
+    table.eq th, table.eq td { border: 0.5pt solid #000; padding: 0 3pt; text-align: center; vertical-align: middle;
+             font-size: 10pt; line-height: 12.5pt; overflow-wrap: anywhere; height: 26pt; }
+    table.eq th { padding: 0 3pt; }
+    table.eq th { background: #A5BAFD; color: #1F2F8F; font-weight: 700; font-size: 9.3pt; }
+    table.eq td { font-weight: 400; padding: 3pt 3pt; }
 
-    .header-table td.center {
-      text-align: center;
-      font-size: 13pt;
-    }
+    .estado { line-height: 15.8pt; margin: 0; }
+    .linea-obs { border-bottom: 0.5pt solid #000; width: 468pt; height: 0; }
+    .campo { display: inline-block; border-bottom: 0.5pt solid #000; }
 
-    .header-table td.right {
-      font-size: 10pt;
-    }
-
-    table {
-      border-collapse: collapse;
-      width: 100%;
-      margin-top: 10px;
-      margin-bottom: 15px;
-    }
-
-    th, td {
-      border: 1px solid black;
-      padding: 8px;
-      text-align: left;
-      vertical-align: top;
-      font-size: 10pt;
-    }
-    
-    /* Aplicar word-break solo a celdas del body */
-    tbody td {
-      word-wrap: break-word;
-      overflow-wrap: break-word;
-      /* ✅ QUITAR max-width general */
-    }
-    
-    /* Solo aplicar restricciones a columnas problemáticas CUANDO tengan contenido largo */
-    tbody td:nth-child(4), /* Modelo */
-    tbody td:nth-child(5) { /* Serial */
-      max-width: 100px; /* ✅ Aumentado de 70px a 100px para más flexibilidad */
-      font-size: 9pt;
-      line-height: 1.4;
-    }
-    
-    tbody td:nth-child(7) { /* Procesador */
-      max-width: 120px;
-      font-size: 9pt;
-      line-height: 1.4;
-    }
-
-    th {
-      background-color: #6b8ce8;
-      color: white;
-      font-weight: 600;
-      text-align: center;
-    }
-
-    .seccion-titulo {
-      font-weight: 700;
-      margin-top: 18px;
-      margin-bottom: 10px;
-      font-size: 11pt;
-    }
-
-    .firmas {
-      display: flex;
-      justify-content: space-between;
-      margin-top: 50px;
-      gap: 30px;
-    }
-
-    .firma {
-      width: 45%;
-      text-align: left;
-    }
-
-    .firma hr {
-      border: none;
-      border-top: 1px solid black;
-      margin: 40px 0 8px;
-    }
-
-    .campo-linea {
-      border-bottom: 1px solid black;
-      display: inline-block;
-      min-width: 400px;
-    }
+    table.firmas { border-collapse: collapse; table-layout: fixed; width: 461pt; }
+    table.firmas td { padding: 0 7pt; vertical-align: top; font-size: 11pt; line-height: 14pt; }
+    table.firmas td.sp { padding: 0; }
+    table.firmas td.fl { border-bottom: 0.5pt solid #000; height: 58pt; padding: 0; }
   </style>
 </head>
 
 <body>
   <header>
-    <table class="header-table">
+    <table class="hdr">
+      <colgroup><col style="width: 125.3pt"><col style="width: 221.8pt"><col style="width: 113.9pt"></colgroup>
       <tr>
-        <td style="width: 25%;">
-          <img src="logo.png" alt="Horbath Technologies" style="height: 40px;">
-        </td>
-        <td class="center" style="width: 50%;">
-          RECEPCIÓN DE EQUIPOS Y ACCESORIOS
-        </td>
-        <td class="right" style="width: 25%;">
-          Versión: 003
-          <hr style="border: none; border-top: 1px solid black; width: 100%; margin: 5px 0;">
-          Fecha: 2025-09-26
-        </td>
+        <td class="logo" rowspan="2"><img src="logo.png" alt="Horbath Technologies"></td>
+        <td class="titulo" rowspan="2">RECEPCIÓN DE EQUIPOS Y ACCESORIOS</td>
+        <td>Versión: 003</td>
       </tr>
+      <tr><td class="fecha">Fecha: 2025-09-26</td></tr>
     </table>
   </header>
 
-  <p style="font-size: 10.5pt;"><strong>Fecha de diligenciamiento:</strong> {{fecha_actual}}</p>
+  <p class="b">Fecha de diligenciamiento: {{fecha_actual}}</p>
 
-  <div class="seccion-titulo">1. DATOS DEL EMPLEADO QUE ENTREGA</div>
+  <p class="b">1.&nbsp;&nbsp; DATOS DEL EMPLEADO QUE ENTREGA</p>
 
-  <div style="margin-left: 15px; font-size: 10.5pt;">
-    <div style="margin: 10px 0;">
-      <strong style="display: inline-block; width: 150px;">Nombre completo:</strong> 
-      <span class="campo-linea"></span>
-    </div>
-    <div style="margin: 10px 0;">
-      <strong style="display: inline-block; width: 150px;">Cargo:</strong> 
-      <span class="campo-linea"></span>
-    </div>
-    <div style="margin: 10px 0;">
-      <strong style="display: inline-block; width: 150px;">Correo corporativo:</strong> 
-      <span class="campo-linea"></span>
-    </div>
-    <div style="margin: 10px 0;">
-      <strong style="display: inline-block; width: 150px;">Proceso:</strong> 
-      <span class="campo-linea"></span>
-    </div>
-  
-    <div style="margin: 10px 0; display: flex; align-items: flex-start; font-size: 10.5pt;">
-      <strong style="margin-right: 15px; white-space: nowrap;">Motivo de entrega:</strong>
+  <table class="f">
+    <colgroup><col style="width: 129.6pt"><col style="width: 181pt"><col style="width: 150.4pt"></colgroup>
+    <tr><td class="l">Nombre completo:</td><td class="v" colspan="2"></td></tr>
+    <tr><td class="l">Cargo:</td><td class="v" colspan="2"></td></tr>
+    <tr><td class="l">Correo corporativo:</td><td class="v" colspan="2"></td></tr>
+    <tr><td class="l">Proceso:</td><td class="v" colspan="2"></td></tr>
+    <tr>
+      <td class="l" rowspan="2">Motivo de entrega:</td>
+      <td class="bt"><span class="check {{check_desvinculacion}}"></span>Desvinculación</td>
+      <td class="bt"><span class="check {{check_renovacion}}"></span>Renovación de equipo</td>
+    </tr>
+    <tr>
+      <td><span class="check {{check_falla}}"></span>Cambio por falla o daño</td>
+      <td><span class="check {{check_otro}}"></span>Otro: <span class="campo">{{motivo_otro_texto}}</span></td>
+    </tr>
+  </table>
 
-      <table style="border: none; width: auto; border-collapse: collapse; margin: 0;">
-        <tr>
-          <td style="border: none; padding: 3px 15px 3px 0; vertical-align: top; width: 48%;">
-            <span class="check {{check_desvinculacion}}"></span> Desvinculación
-          </td>
-          <td style="border: none; padding: 3px 0; vertical-align: top; width: 48%;">
-            <span class="check {{check_renovacion}}"></span> Renovación de equipo
-          </td>
-        </tr>
-        <tr>
-          <td style="border: none; padding: 3px 15px 3px 0; vertical-align: top;">
-            <span class="check {{check_falla}}"></span> Cambio por falla o daño
-          </td>
-          <td style="border: none; padding: 3px 0; vertical-align: top;">
-            <span class="check {{check_otro}}"></span> Otro: <span style="border-bottom: 1px solid black; display: inline-block; width: 180px;">{{motivo_otro_texto}}</span>
-          </td>
-        </tr>
-      </table>
-    </div>
-  </div>
+  <div class="vacio" style="height: 21pt;"></div>
 
-  <div class="seccion-titulo">2. CARACTERÍSTICAS DEL EQUIPO /ACCESORIO RECIBIDO</div>
+  <p class="b">2.&nbsp;&nbsp; CARACTERISTICAS DEL EQUIPO /ACCESORIO RECIBIDO</p>
 
-  <table>
+  <table class="eq">
+    <colgroup><col style="width: 61.2pt"><col style="width: 55.4pt"><col style="width: 53.3pt"><col style="width: 64.1pt"><col style="width: 56.9pt"><col style="width: 49.7pt"><col style="width: 56.2pt"><col style="width: 67.2pt"></colgroup>
     <thead>
       <tr>
-        <th style="width: 13%;">N° Inventario</th>
-        <th style="width: 12%;">Dispositivo</th>
-        <th style="width: 8%;">Marca</th>
-        <th style="width: 15%;">Modelo</th>
-        <th style="width: 10%;">Serial</th>
-        <th style="width: 11%;">Memoria</th>
-        <th style="width: 19%;">Procesador</th>
-        <th style="width: 8%;"><div>Almace-</div>
-          <div>namiento</div></th>
+        <th style="height: 24pt; padding: 0 3pt;">N° Inventario</th><th>Dispositivo</th><th>Marca</th><th>Modelo</th>
+        <th>Serial</th><th>Memoria</th><th>Procesador</th><th>Almacenamiento</th>
       </tr>
     </thead>
     <tbody>
@@ -249,42 +115,30 @@
     </tbody>
   </table>
 
-  <div style="margin-top: 15px;">
-    <p><strong>Estado del equipo:</strong></p>
-    <div style="margin-left: 15px;">
-      <span class="check {{check_funcional}}"></span> Funcional<br>
-      <span class="check {{check_con_fallas}}"></span> Con fallas (describir): <span style="border-bottom: 1px solid black; display: inline-block; width: 350px;">{{fallas_descripcion}}</span><br>
-      <span class="check {{check_danado}}"></span> Dañado o fuera de servicio.
-    </div>
+  <div style="break-inside: avoid; margin-top: 12pt;">
+    <p class="b" style="margin: 0;">Estado del equipo:</p>
+    <p class="estado"><span class="check {{check_funcional}}"></span>Funcional</p>
+    <p class="estado"><span class="check {{check_con_fallas}}"></span>Con fallas (describir): <span class="campo" style="min-width: 250pt;">{{fallas_descripcion}}</span></p>
+    <p class="estado"><span class="check {{check_danado}}"></span>Dañado o fuera de servicio.</p>
   </div>
 
-  <div style="margin-top: 15px;">
-    <p><strong>Observaciones generales del equipo:</strong></p>
-    <div style="margin-left: 15px; margin-top: 25px;">
-      <span style="border-bottom: 0.5px solid #666; display: block; width: 100%; margin-bottom: 30px;"></span>
-      <span style="border-bottom: 0.5px solid #666; display: block; width: 100%;"></span>
-    </div>
+  <div style="break-inside: avoid; margin-top: 8pt;">
+    <p class="b" style="margin: 0 0 26pt 0;">Observaciones generales del equipo:</p>
+    <div class="linea-obs"></div>
+    <div class="linea-obs" style="margin-top: 20pt;"></div>
   </div>
 
-  <p style="margin-top: 20px;">
-    Declaro haber devuelto el equipo descrito y estar de acuerdo con el contenido de este formato.
-  </p>
+  <div style="break-inside: avoid;">
+    <p style="text-align: justify; margin-top: 10pt;">Declaro haber devuelto el equipo descrito y estar de acuerdo con el contenido de este formato.</p>
 
-  <div class="firmas">
-  <div class="firma">
-    <strong>Quién entrega:</strong>
-    <hr>
-    <strong>Nombre:</strong> {{nombre_quien_entrega}}<br>
-    <strong>CC:</strong>
+    <table class="firmas">
+      <colgroup><col style="width: 201pt"><col style="width: 58pt"><col style="width: 201pt"></colgroup>
+      <tr><td class="b">Quién entrega:</td><td class="sp"></td><td class="b">Quién recibe:</td></tr>
+      <tr><td class="fl"></td><td class="sp"></td><td class="fl"></td></tr>
+      <tr><td class="b">Nombre: {{nombre_quien_entrega}}</td><td class="sp"></td><td class="b">{{nombre_quien_recibe}}</td></tr>
+      <tr><td>CC:</td><td class="sp"></td><td><div style="font-size: 10pt;">{{cargo_quien_recibe}}</div>CC:</td></tr>
+    </table>
   </div>
-  <div class="firma">
-    <strong>Quién recibe:</strong>
-    <hr>
-    <strong>Nombre:</strong> {{nombre_quien_recibe}}<br>
-    <strong>Cargo:</strong> {{cargo_quien_recibe}}<br>
-    <strong>CC:</strong>
-  </div>
-</div>
 
 </body>
 </html>
