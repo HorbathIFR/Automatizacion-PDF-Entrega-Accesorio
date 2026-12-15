@@ -12,6 +12,17 @@ st.caption("DEPLOY CHECK: 2026-03-03  (commit test)")
 
 ZONA_HORARIA = ZoneInfo("America/Bogota")
 
+NOMBRES_TI = ["Gustavo Barros Thalliens", "Jonathan David Santos Arrieta"]
+CARGOS_TI = ["IT Support Assistant", "Coordinador de Infraestructura TI"]
+OPCION_OTRO = "Otro (escribir)"
+
+def selector_con_otro(etiqueta, opciones, key, index=0):
+    """Desplegable con las opciones fijas y la posibilidad de escribir otro valor."""
+    elegido = st.selectbox(etiqueta, opciones + [OPCION_OTRO], index=index, key=key)
+    if elegido == OPCION_OTRO:
+        return st.text_input(f"{etiqueta} (escribir)", key=f"{key}_otro").strip()
+    return elegido
+
 def hoy_colombia():
     """Fecha de hoy en hora de Colombia (el servidor de Streamlit está en UTC)."""
     return datetime.now(ZONA_HORARIA).date()
@@ -267,8 +278,8 @@ if seccion == "📥 Recepción de equipos":
             st.caption(aviso_responsable)
     
     with col2:
-        nombre_quien_recibe = st.text_input("Nombre de quien RECIBE", value="Jonathan David Santos Arrieta")
-        cargo_quien_recibe = st.text_input("Cargo de quien RECIBE", key="cargo_recibe_recepcion")
+        nombre_quien_recibe = selector_con_otro("Nombre de quien RECIBE", NOMBRES_TI, "nombre_recibe_recepcion", index=1)
+        cargo_quien_recibe = selector_con_otro("Cargo de quien RECIBE", CARGOS_TI, "cargo_recibe_recepcion")
 
     # 📅 Fecha de diligenciamiento (por defecto hoy, editable)
     fecha_diligenciamiento = st.date_input(
@@ -628,8 +639,8 @@ elif seccion == "📤 Entrega de equipos":
         nombre_quien_recibe = st.text_input("Nombre de quien RECIBE")
     
     with col2:
-        nombre_quien_entrega = st.text_input("Nombre de quien ENTREGA", value="Jonathan David Santos Arrieta")
-        cargo_quien_entrega = st.text_input("Cargo de quien ENTREGA", value="Coordinador de Infraestructura TI", key="cargo_entrega_entrega")
+        nombre_quien_entrega = selector_con_otro("Nombre de quien ENTREGA", NOMBRES_TI, "nombre_entrega_entrega", index=1)
+        cargo_quien_entrega = selector_con_otro("Cargo de quien ENTREGA", CARGOS_TI, "cargo_entrega_entrega", index=1)
 
     # 🏢 Empresa a la que pertenecen el equipo y los accesorios
     empresa_propietaria = st.radio(
