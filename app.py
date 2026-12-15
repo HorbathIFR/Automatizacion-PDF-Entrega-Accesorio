@@ -13,7 +13,7 @@ st.caption("DEPLOY CHECK: 2026-03-03  (commit test)")
 ZONA_HORARIA = ZoneInfo("America/Bogota")
 
 NOMBRES_TI = ["Gustavo Barros Thalliens", "Jonathan David Santos Arrieta"]
-CARGOS_TI = ["IT Support Assistant", "Coordinador de Infraestructura TI"]
+CARGOS_TI = ["IT Support Assistant", "IT Support Lead"]
 OPCION_OTRO = "Otro (escribir)"
 
 def selector_con_otro(etiqueta, opciones, key, index=0):
