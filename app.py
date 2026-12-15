@@ -12,7 +12,7 @@ st.caption("DEPLOY CHECK: 2026-03-03  (commit test)")
 
 ZONA_HORARIA = ZoneInfo("America/Bogota")
 
-NOMBRES_TI = ["Gustavo Barros Thalliens", "Jonathan David Santos Arrieta"]
+NOMBRES_TI = ["Gustavo Barros Thalliens", "Jonathan Santos Arrieta"]
 CARGOS_TI = ["IT Support Assistant", "IT Support Lead"]
 OPCION_OTRO = "Otro (escribir)"
 
